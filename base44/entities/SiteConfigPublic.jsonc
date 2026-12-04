@@ -1,0 +1,29 @@
+{
+  "name": "SiteConfigPublic",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "nomeComercial": { "type": "string" },
+    "tagline": { "type": "string" },
+    "role": { "type": "string" },
+    "city": { "type": "string" },
+    "whatsappNumber": { "type": "string" },
+    "phoneDisplay": { "type": "string" },
+    "instagram": { "type": "string" },
+    "instagramUrl": { "type": "string" },
+    "facebook": { "type": "string" },
+    "facebookUrl": { "type": "string" },
+    "address": { "type": "string" },
+    "hours": { "type": "string" },
+    "defaultWhatsappMessage": { "type": "string" },
+    "shareTitle": { "type": "string" },
+    "shareDescription": { "type": "string" }
+  },
+  "required": ["name"],
+  "rls": {
+    "read": {},
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}
