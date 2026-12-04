@@ -11,10 +11,8 @@ export default function FeedbackWidget({ conteudoId, autenticado }) {
     if (!autenticado || loading) return;
     setLoading(true);
     try {
-      const user = await base44.auth.me();
-      await base44.entities.FeedbackConteudo.create({
+      await base44.functions.invoke("registrarFeedbackConteudo", {
         conteudo_id: conteudoId,
-        user_id: user.id,
         tipo,
       });
       setEnviado(true);
