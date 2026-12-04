@@ -1,0 +1,90 @@
+{
+  "name": "DespesaVeiculo",
+  "type": "object",
+  "properties": {
+    "veiculoId": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "Servico",
+        "Instalacao",
+        "Acessorio",
+        "Estetica",
+        "Documentacao",
+        "Outro"
+      ],
+      "default": "Servico"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "fornecedor": {
+      "type": "string"
+    },
+    "data": {
+      "type": "string",
+      "format": "date"
+    },
+    "valor": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pago",
+        "pendente"
+      ],
+      "default": "pago"
+    },
+    "formaPagamento": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "dinheiro",
+        "debito",
+        "credito",
+        "transferencia",
+        "outro"
+      ]
+    },
+    "odometro": {
+      "type": "number"
+    },
+    "comprovanteUrl": {
+      "type": "string"
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "veiculoId",
+    "descricao",
+    "data",
+    "valor"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

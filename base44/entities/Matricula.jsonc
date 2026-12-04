@@ -1,0 +1,293 @@
+{
+  "name": "Matricula",
+  "type": "object",
+  "properties": {
+    "numeroMatricula": {
+      "type": "string"
+    },
+    "alunoId": {
+      "type": "string"
+    },
+    "alunoNome": {
+      "type": "string"
+    },
+    "modalidade": {
+      "type": "string",
+      "enum": [
+        "CARRO",
+        "MOTO",
+        "CARRO_E_MOTO"
+      ],
+      "enumColors": [
+        "green",
+        "purple",
+        "blue"
+      ]
+    },
+    "pacoteId": {
+      "type": "string"
+    },
+    "pacoteNome": {
+      "type": "string"
+    },
+    "quantidadeAulas": {
+      "type": "number"
+    },
+    "duracaoAula": {
+      "type": "string"
+    },
+    "valorReferencia": {
+      "type": "number",
+      "minimum": 0
+    },
+    "desconto": {
+      "type": "number",
+      "default": 0
+    },
+    "valorContratado": {
+      "type": "number",
+      "minimum": 0
+    },
+    "condicaoPagamento": {
+      "type": "string",
+      "enum": [
+        "entrada_40",
+        "integral",
+        "personalizado"
+      ],
+      "default": "personalizado"
+    },
+    "valorEntrada": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0
+    },
+    "condicoesPagamentoDescricao": {
+      "type": "string"
+    },
+    "formaPagamento": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "dinheiro",
+        "debito",
+        "credito",
+        "transferencia",
+        "outro"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "blue",
+        "purple",
+        "gray",
+        "gray"
+      ]
+    },
+    "validadeAte": {
+      "type": "string",
+      "format": "date"
+    },
+    "programa": {
+      "type": "string"
+    },
+    "dataMatricula": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ATIVA",
+        "CONCLUIDA",
+        "PAUSADA",
+        "CANCELADA"
+      ],
+      "default": "ATIVA",
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "red"
+      ]
+    },
+    "encaminhadoExame": {
+      "type": "boolean",
+      "default": false
+    },
+    "dataExame": {
+      "type": "string",
+      "format": "date"
+    },
+    "resultadoExame": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "passou",
+        "reprovou"
+      ],
+      "default": "pendente",
+      "enumColors": [
+        "gray",
+        "green",
+        "red"
+      ]
+    },
+    "agendamentoExame": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "sim",
+        "nao"
+      ],
+      "default": "pendente",
+      "enumColors": [
+        "gray",
+        "green",
+        "red"
+      ]
+    },
+    "feedbackExame": {
+      "type": "string"
+    },
+    "observacoes": {
+      "type": "string"
+    },
+    "statusSincronizacaoContrato": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "sincronizado"
+      ]
+    },
+    "contratoSincronizacaoOperacaoId": {
+      "type": "string"
+    },
+    "contratoSincronizacaoErro": {
+      "type": "string"
+    },
+    "contratoSincronizacaoAtualizadoEm": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "historicoAjustesContratuais": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operacaoId": {
+            "type": "string"
+          },
+          "valorAnterior": {
+            "type": "number"
+          },
+          "valorNovo": {
+            "type": "number"
+          },
+          "formaPagamentoAnterior": {
+            "type": "string"
+          },
+          "formaPagamentoNova": {
+            "type": "string"
+          },
+          "condicaoPagamentoAnterior": {
+            "type": "string"
+          },
+          "condicaoPagamentoNova": {
+            "type": "string"
+          },
+          "registradoEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "registradoPor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operacaoId",
+          "valorAnterior",
+          "valorNovo",
+          "registradoEm"
+        ]
+      }
+    },
+    "historicoVendasAdicionais": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operacaoId": {
+            "type": "string"
+          },
+          "quantidadeAulas": {
+            "type": "number"
+          },
+          "valorAdicional": {
+            "type": "number"
+          },
+          "registradaEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "registradaPor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operacaoId",
+          "quantidadeAulas",
+          "valorAdicional",
+          "registradaEm"
+        ]
+      }
+    },
+    "tokenAgendamento": {
+      "type": "string"
+    },
+    "statusDocumentacao": {
+      "type": "string",
+      "enum": [
+        "PENDENTE",
+        "REGULAR",
+        "IRREGULAR"
+      ],
+      "default": "PENDENTE"
+    },
+    "documentacaoVerificadaEm": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "documentacaoVerificadaPor": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "numeroMatricula",
+    "alunoId",
+    "modalidade",
+    "dataMatricula"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

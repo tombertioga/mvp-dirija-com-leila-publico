@@ -1,0 +1,84 @@
+{
+  "name": "Manutencao",
+  "type": "object",
+  "properties": {
+    "item": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Em dia",
+        "Verificar",
+        "Vencido"
+      ],
+      "default": "Em dia"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "veiculoId": {
+      "type": "string"
+    },
+    "valor": {
+      "type": "number"
+    },
+    "tipoManutencao": {
+      "type": "string",
+      "enum": [
+        "Preventiva",
+        "Corretiva",
+        "Revisao",
+        "Pneus",
+        "Oleo",
+        "Freios",
+        "Documentacao",
+        "Outro"
+      ],
+      "default": "Preventiva"
+    },
+    "fornecedor": {
+      "type": "string"
+    },
+    "odometro": {
+      "type": "number"
+    },
+    "statusPagamento": {
+      "type": "string",
+      "enum": [
+        "pago",
+        "pendente"
+      ],
+      "default": "pago"
+    }
+  },
+  "required": [
+    "item"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

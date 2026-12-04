@@ -1,0 +1,158 @@
+{
+  "name": "PremissaFinanceira",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "default": "Premissas financeiras"
+    },
+    "carroValor": {
+      "type": "number",
+      "default": 62000
+    },
+    "carroParcela": {
+      "type": "number",
+      "default": 1850
+    },
+    "carroTotalParcelas": {
+      "type": "number",
+      "default": 48
+    },
+    "carroParcelasPagas": {
+      "type": "number",
+      "default": 3
+    },
+    "carroKmMes": {
+      "type": "number",
+      "default": 1000
+    },
+    "carroAnosTroca": {
+      "type": "number",
+      "default": 8
+    },
+    "motoValor": {
+      "type": "number",
+      "default": 21300
+    },
+    "motoParcela": {
+      "type": "number",
+      "default": 901
+    },
+    "motoTotalParcelas": {
+      "type": "number",
+      "default": 48
+    },
+    "motoParcelasPagas": {
+      "type": "number",
+      "default": 0
+    },
+    "motoKmMes": {
+      "type": "number",
+      "default": 700
+    },
+    "motoAnosTroca": {
+      "type": "number",
+      "default": 6
+    },
+    "combustivelMes": {
+      "type": "number",
+      "default": 1000
+    },
+    "seguroMotoMes": {
+      "type": "number",
+      "default": 210
+    },
+    "seguroCarroMes": {
+      "type": "number",
+      "default": 0
+    },
+    "manutencaoMes": {
+      "type": "number",
+      "default": 300
+    },
+    "ipvaAnual": {
+      "type": "number",
+      "default": 0
+    },
+    "licenciamentoAnual": {
+      "type": "number",
+      "default": 0
+    },
+    "inssMes": {
+      "type": "number",
+      "default": 0
+    },
+    "impostosMes": {
+      "type": "number",
+      "default": 0
+    },
+    "outrasFixasMes": {
+      "type": "number",
+      "default": 0
+    },
+    "retiradaMes": {
+      "type": "number",
+      "default": 4000
+    },
+    "metaAulasMes": {
+      "type": "number",
+      "default": 150
+    },
+    "metaAulasRealizadasMes": {
+      "type": "number",
+      "default": 150
+    },
+    "ticketMedioAlvo": {
+      "type": "number",
+      "default": 110
+    },
+    "metaReceitaMes": {
+      "type": "number",
+      "default": 16500
+    },
+    "metaDespesasMes": {
+      "type": "number",
+      "default": 8261
+    },
+    "metaLucroMes": {
+      "type": "number",
+      "default": 8239
+    },
+    "metaSaldoCaixaMes": {
+      "type": "number",
+      "default": 0
+    },
+    "mesesReserva": {
+      "type": "number",
+      "default": 3
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "nome"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

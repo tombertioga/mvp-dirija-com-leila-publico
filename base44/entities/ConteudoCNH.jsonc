@@ -1,0 +1,123 @@
+{
+  "name": "ConteudoCNH",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "resumo": {
+      "type": "string"
+    },
+    "conteudo": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "GUIA",
+        "DUVIDA",
+        "PROBLEMA",
+        "DOCUMENTO",
+        "PROCEDIMENTO",
+        "CUSTO",
+        "PRAZO",
+        "APLICATIVO",
+        "SERVICO_OFICIAL",
+        "ALERTA"
+      ],
+      "default": "GUIA"
+    },
+    "categoria_cnh": {
+      "type": "string",
+      "enum": [
+        "TODAS",
+        "A",
+        "B",
+        "A_B",
+        "ACC",
+        "ACC_B"
+      ],
+      "default": "TODAS"
+    },
+    "etapa_id": {
+      "type": "string"
+    },
+    "publicado": {
+      "type": "boolean",
+      "default": false
+    },
+    "indexavel": {
+      "type": "boolean",
+      "default": true
+    },
+    "ordem": {
+      "type": "number"
+    },
+    "palavras_chave": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "meta_title": {
+      "type": "string"
+    },
+    "meta_description": {
+      "type": "string"
+    },
+    "og_title": {
+      "type": "string"
+    },
+    "og_description": {
+      "type": "string"
+    },
+    "fonte_principal_id": {
+      "type": "string"
+    },
+    "data_verificacao": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_atualizacao": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "titulo",
+    "slug",
+    "tipo"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.publicado": true
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

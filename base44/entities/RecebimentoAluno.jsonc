@@ -1,0 +1,81 @@
+{
+  "name": "RecebimentoAluno",
+  "type": "object",
+  "properties": {
+    "alunoId": {
+      "type": "string"
+    },
+    "matriculaId": {
+      "type": "string"
+    },
+    "aulaId": {
+      "type": "string"
+    },
+    "alunoNome": {
+      "type": "string"
+    },
+    "data": {
+      "type": "string",
+      "format": "date"
+    },
+    "valor": {
+      "type": "number"
+    },
+    "formaPagamento": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "dinheiro",
+        "debito",
+        "credito",
+        "transferencia",
+        "outro"
+      ],
+      "default": "pix"
+    },
+    "veiculoId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pago",
+        "pendente"
+      ],
+      "default": "pago"
+    },
+    "referencia": {
+      "type": "string"
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "alunoId",
+    "data",
+    "valor"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

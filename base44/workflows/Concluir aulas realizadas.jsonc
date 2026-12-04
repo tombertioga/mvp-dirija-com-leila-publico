@@ -1,0 +1,45 @@
+{
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "*/15 * * * *",
+      "one_time_date": null,
+      "timezone": "America/Sao_Paulo",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Concluir aulas realizadas",
+  "description": "A cada 15 minutos, marca como conclu\u00eddas as aulas cujo hor\u00e1rio j\u00e1 passou, para o progresso do pacote ficar sempre correto.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "concluir_aulas_realizadas",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "concluir_aulas": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "concluirAulasRealizadas",
+            "args": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Marcar aulas j\u00e1 realizadas como conclu\u00eddas",
+            "description": "Pendentes e confirmadas cujo hor\u00e1rio passou"
+          }
+        }
+      }
+    ]
+  }
+}

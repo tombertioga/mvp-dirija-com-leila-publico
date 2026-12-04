@@ -1,0 +1,87 @@
+{
+  "name": "CustoCNH",
+  "type": "object",
+  "properties": {
+    "servico": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "valor": {
+      "type": "number"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "TAXA_OFICIAL",
+        "CUSTO_VARIAVEL"
+      ],
+      "default": "TAXA_OFICIAL"
+    },
+    "categoria_cnh": {
+      "type": "string",
+      "enum": [
+        "TODAS",
+        "A",
+        "B",
+        "A_B",
+        "ACC",
+        "ACC_B"
+      ],
+      "default": "TODAS"
+    },
+    "etapa_codigo": {
+      "type": "string"
+    },
+    "orgao": {
+      "type": "string"
+    },
+    "fonte_id": {
+      "type": "string"
+    },
+    "data_verificacao": {
+      "type": "string",
+      "format": "date"
+    },
+    "vigente": {
+      "type": "boolean",
+      "default": true
+    },
+    "observacao": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "servico"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.vigente": true
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

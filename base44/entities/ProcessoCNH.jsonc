@@ -1,0 +1,128 @@
+{
+  "name": "ProcessoCNH",
+  "type": "object",
+  "properties": {
+    "categoria_id": {
+      "type": "string"
+    },
+    "categoria_codigo": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "default": "SP"
+    },
+    "cidade": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ATIVO",
+        "PAUSADO",
+        "CONCLUIDO",
+        "CANCELADO"
+      ],
+      "default": "ATIVO"
+    },
+    "data_inicio_jornada": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_inicio_processo": {
+      "type": "string",
+      "format": "date"
+    },
+    "origem_processo": {
+      "type": "string",
+      "enum": [
+        "CNH_BRASIL",
+        "DETRAN_SP",
+        "AUTOESCOLA",
+        "OUTRO",
+        "NAO_SEI"
+      ],
+      "default": "NAO_SEI"
+    },
+    "forma_curso_teorico": {
+      "type": "string",
+      "enum": [
+        "CNH_BRASIL",
+        "AUTOESCOLA",
+        "OUTRO",
+        "NAO_DEFINIDO"
+      ],
+      "default": "NAO_DEFINIDO"
+    },
+    "forma_curso_pratico": {
+      "type": "string",
+      "enum": [
+        "INSTRUTOR_AUTONOMO",
+        "AUTOESCOLA",
+        "OUTRO",
+        "NAO_DEFINIDO"
+      ],
+      "default": "NAO_DEFINIDO"
+    },
+    "percentual_progresso": {
+      "type": "number",
+      "default": 0
+    },
+    "data_ultima_atualizacao": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observacoes": {
+      "type": "string"
+    },
+    "ativo": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "categoria_id",
+    "estado"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

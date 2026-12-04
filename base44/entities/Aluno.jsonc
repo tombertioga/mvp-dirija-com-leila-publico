@@ -1,0 +1,218 @@
+{
+  "name": "Aluno",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "numeroCadastro": {
+      "type": "string"
+    },
+    "idade": {
+      "type": "number"
+    },
+    "dataNascimento": {
+      "type": "string",
+      "format": "date"
+    },
+    "sexo": {
+      "type": "string",
+      "enum": [
+        "Feminino",
+        "Masculino",
+        "Outro"
+      ]
+    },
+    "cpf": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "endereco": {
+      "type": "string"
+    },
+    "numeroEndereco": {
+      "type": "string"
+    },
+    "bairro": {
+      "type": "string"
+    },
+    "cidade": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string"
+    },
+    "cep": {
+      "type": "string"
+    },
+    "origemCadastro": {
+      "type": "string",
+      "enum": [
+        "Instagram",
+        "WhatsApp",
+        "Indicacao",
+        "Parceiro",
+        "Google",
+        "Passagem em frente",
+        "Outro"
+      ]
+    },
+    "program": {
+      "type": "string",
+      "enum": [
+        "Primeira Habilita\u00e7\u00e3o",
+        "Aperfei\u00e7oamento",
+        "Exame Pr\u00e1tico",
+        "Medo de Dirigir",
+        "Baliza",
+        "Outro"
+      ],
+      "default": "Primeira Habilita\u00e7\u00e3o"
+    },
+    "tipoVeiculo": {
+      "type": "string",
+      "enum": [
+        "CARRO_E_MOTO",
+        "CARRO",
+        "MOTO"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "concluido",
+        "pausado"
+      ],
+      "default": "ativo"
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "package": {
+      "type": "string"
+    },
+    "packageValue": {
+      "type": "number"
+    },
+    "amountPaid": {
+      "type": "number",
+      "default": 0
+    },
+    "paymentMethod": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "debito",
+        "credito"
+      ]
+    },
+    "paymentStatus": {
+      "type": "string",
+      "enum": [
+        "pago",
+        "pendente",
+        "parcial"
+      ],
+      "default": "pendente"
+    },
+    "lessonsTotal": {
+      "type": "number"
+    },
+    "lessonsDone": {
+      "type": "number",
+      "default": 0
+    },
+    "journeyStage": {
+      "type": "string",
+      "enum": [
+        "cadastro",
+        "em_aulas",
+        "fim_pacote",
+        "exame",
+        "concluido"
+      ],
+      "default": "cadastro"
+    },
+    "packageStatus": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "concluido",
+        "renovou",
+        "encaminhado_exame"
+      ],
+      "default": "ativo"
+    },
+    "examDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "examResult": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "passou",
+        "reprovou"
+      ],
+      "default": "pendente"
+    },
+    "examScheduled": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "sim",
+        "nao"
+      ],
+      "default": "pendente"
+    },
+    "examFeedback": {
+      "type": "string"
+    },
+    "parceiroId": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

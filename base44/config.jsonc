@@ -1,0 +1,9 @@
+{
+  "name": "dirija-com-leila-mvp",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

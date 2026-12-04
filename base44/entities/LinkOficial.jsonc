@@ -1,0 +1,68 @@
+{
+  "name": "LinkOficial",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "orgao": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "icone": {
+      "type": "string"
+    },
+    "ativo": {
+      "type": "boolean",
+      "default": true
+    },
+    "ordem": {
+      "type": "number"
+    },
+    "data_verificacao": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "nome",
+    "url"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.ativo": true
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

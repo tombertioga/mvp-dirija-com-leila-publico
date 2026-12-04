@@ -1,0 +1,88 @@
+{
+  "name": "ProgressoEtapa",
+  "type": "object",
+  "properties": {
+    "processo_id": {
+      "type": "string"
+    },
+    "etapa_id": {
+      "type": "string"
+    },
+    "etapa_codigo": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "NAO_INICIADA",
+        "DISPONIVEL",
+        "EM_ANDAMENTO",
+        "AGUARDANDO",
+        "CONCLUIDA",
+        "ATENCAO",
+        "NAO_APLICAVEL"
+      ],
+      "default": "NAO_INICIADA"
+    },
+    "percentual": {
+      "type": "number",
+      "default": 0
+    },
+    "data_inicio": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_conclusao": {
+      "type": "string",
+      "format": "date"
+    },
+    "observacao": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "processo_id",
+    "etapa_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

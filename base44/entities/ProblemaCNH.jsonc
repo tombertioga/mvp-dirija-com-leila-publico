@@ -1,0 +1,86 @@
+{
+  "name": "ProblemaCNH",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "resumo": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "etapa_id": {
+      "type": "string"
+    },
+    "solucao": {
+      "type": "string"
+    },
+    "passos": {
+      "type": "string"
+    },
+    "quando_procurar_orgao": {
+      "type": "string"
+    },
+    "conteudos_relacionados": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "palavras_chave": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fonte_principal_id": {
+      "type": "string"
+    },
+    "publicado": {
+      "type": "boolean",
+      "default": false
+    },
+    "data_verificacao": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "titulo",
+    "slug"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.publicado": true
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Parceiro",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Autoescola",
+        "Mec\u00e2nico",
+        "Fot\u00f3grafo",
+        "Documenta\u00e7\u00e3o",
+        "Outro"
+      ],
+      "default": "Outro"
+    },
+    "description": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "refCode": {
+      "type": "string"
+    },
+    "totalVisits": {
+      "type": "number",
+      "default": 0
+    },
+    "goalConversions": {
+      "type": "number",
+      "default": 10
+    },
+    "rewardDescription": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "refCode"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

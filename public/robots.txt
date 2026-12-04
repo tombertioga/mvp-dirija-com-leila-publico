@@ -1,0 +1,33 @@
+# Minha Primeira CNH — Leila Instrutora
+# https://www.base44.com
+
+# === PÁGINAS PÚBLICAS (INDEXÁVEIS) ===
+# /minha-primeira-cnh
+# /minha-primeira-cnh/como-funciona
+# /minha-primeira-cnh/como-tirar-primeira-cnh
+# /minha-primeira-cnh/duvidas
+# /minha-primeira-cnh/duvidas/*
+# /minha-primeira-cnh/problemas
+# /minha-primeira-cnh/problemas/*
+# /minha-primeira-cnh/documentos
+# /minha-primeira-cnh/custos
+# /minha-primeira-cnh/links
+
+# === ÁREAS PRIVADAS (NÃO INDEXAR) ===
+User-agent: *
+Disallow: /minha-primeira-cnh/login
+Disallow: /minha-primeira-cnh/onboarding
+Disallow: /minha-primeira-cnh/dashboard
+Disallow: /minha-primeira-cnh/jornada
+Disallow: /minha-primeira-cnh/jornada/
+Disallow: /minha-primeira-cnh/perfil
+Disallow: /minha-primeira-cnh/ajuda
+
+# === ARQUIVOS DE SISTEMA ===
+Disallow: /*.json
+Disallow: /*.jsonc
+Disallow: /api/
+Disallow: /_/
+
+# === SITEMAP ===
+Sitemap: https://leilainstrutora.com.br/sitemap.xml

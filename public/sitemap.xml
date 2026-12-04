@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- =========================================================
+       PÁGINAS INSTITUCIONAIS — Leila Instrutora
+       ========================================================= -->
+  <url>
+    <loc>https://leilainstrutora.com.br/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/a-leila</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/programas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/duvidas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/agenda</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/guia-primeira-habilitacao</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/centro-de-conhecimento</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- =========================================================
+       MINHA PRIMEIRA CNH — Páginas públicas
+       ========================================================= -->
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/como-funciona</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/como-tirar-primeira-cnh</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/problemas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/documentos</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/custos</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/links</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Páginas legais e conteúdo público publicado/indexável -->
+  <url>
+    <loc>https://leilainstrutora.com.br/privacidade</loc>
+    <lastmod>2026-10-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/termos</loc>
+    <lastmod>2026-10-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/onde-encontro-sites-oficiais-cnh</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-fazer-se-estiver-com-duvida</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-solicitar-cnh-fisica</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quanto-custa-cnh-fisica</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/cnh-digital-gratuita</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/preciso-pedir-cnh-fisica</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quanto-tempo-dura-ppd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-acontece-depois-da-ppd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-acessar-cnh-digital</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quantos-pontos-perder-exame-pratico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-e-ppd</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-acontece-se-reprovar-exame-pratico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-agendar-exame-pratico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/obrigatorio-fazer-baliza</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-funciona-exame-pratico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/usar-proprio-veiculo-exame-pratico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-pagar-taxa-exame-pratico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/exame-pratico-carro-automatico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quantas-horas-para-ab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quanto-tempo-vale-exame-toxicologico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-e-validacao-curso-pratico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quando-exame-toxicologico-obrigatorio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quando-fazer-exame-toxicologico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/aulas-moto-e-carro-profissionais-diferentes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-escolher-instrutor-autonomo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quantas-horas-aula-pratica-categoria-b</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-acontece-se-reprovar-prova-teorica</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quantas-horas-aula-pratica-categoria-a</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/posso-fazer-aulas-praticas-com-instrutor-autonomo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-e-ladv-e-para-que-serve</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-agendar-exame-teorico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-pagar-taxa-exame-teorico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quanto-custa-exame-medico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-funciona-prova-teorica</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-validar-curso-teorico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quantas-questoes-acertar-prova-teorica</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-preciso-para-tirar-primeira-cnh</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/preciso-curso-teorico-presencial</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/como-criar-conta-govbr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/curso-teorico-gratuito</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-e-aplicativo-cnh-do-brasil</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/preciso-conta-govbr-para-comecar</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/onde-faco-avaliacao-psicologica</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-e-renach</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/onde-faco-exame-medico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/quanto-custa-avaliacao-psicologica</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/duvidas/o-que-e-biometria</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/problemas/toxicologico-venceu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/problemas/nao-consigo-criar-conta-govbr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/problemas/reprovado-exame-pratico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/problemas/esqueci-documentos-detran</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/problemas/nao-encontro-instrutor-autonomo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://leilainstrutora.com.br/minha-primeira-cnh/problemas/reprovado-exame-teorico</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

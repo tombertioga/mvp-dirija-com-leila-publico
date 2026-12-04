@@ -1,0 +1,77 @@
+{
+  "name": "Veiculo",
+  "type": "object",
+  "properties": {
+    "model": {
+      "type": "string"
+    },
+    "plate": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "fuelType": {
+      "type": "string",
+      "enum": [
+        "Gasolina",
+        "Etanol",
+        "Flex",
+        "Diesel"
+      ],
+      "default": "Flex"
+    },
+    "odometer": {
+      "type": "number"
+    },
+    "lastServiceDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "nextServiceKm": {
+      "type": "number"
+    },
+    "finTotalInstallments": {
+      "type": "number"
+    },
+    "finInstallmentValue": {
+      "type": "number"
+    },
+    "finStartDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "finPaidInstallments": {
+      "type": "number",
+      "default": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "model"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

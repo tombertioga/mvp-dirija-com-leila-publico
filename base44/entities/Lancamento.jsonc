@@ -1,0 +1,69 @@
+{
+  "name": "Lancamento",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "receita",
+        "despesa"
+      ],
+      "default": "receita"
+    },
+    "value": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pago",
+        "pendente"
+      ],
+      "default": "pago"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "veiculoId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "description",
+    "type",
+    "value"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

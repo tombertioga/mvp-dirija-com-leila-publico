@@ -1,0 +1,434 @@
+{
+  "name": "ContratoAluno",
+  "type": "object",
+  "properties": {
+    "numero_contrato": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "contratacao_id": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "matricula_id": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "numero_matricula": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "versao": {
+      "type": "number",
+      "default": 1,
+      "rls": {
+        "write": false
+      }
+    },
+    "versao_anterior_id": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "substituido_por_id": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "aluno_id": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "aluno_nome": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "aluno_cpf": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "aluno_telefone": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "aluno_email": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "aluno_data_nascimento": {
+      "type": "string",
+      "format": "date",
+      "rls": {
+        "write": false
+      }
+    },
+    "aluno_programa": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "aluno_endereco": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "contratada_nome": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "contratada_cpf": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "contratada_telefone": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "contratada_endereco": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "contratada_nome_comercial": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "modalidade": {
+      "type": "string",
+      "enum": [
+        "CARRO",
+        "MOTO",
+        "CARRO_E_MOTO"
+      ],
+      "enumColors": [
+        "green",
+        "purple",
+        "blue"
+      ],
+      "rls": {
+        "write": false
+      }
+    },
+    "plano_id": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "plano_nome": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "quantidade_aulas": {
+      "type": "number",
+      "rls": {
+        "write": false
+      }
+    },
+    "duracao_aula": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "valor_total": {
+      "type": "number",
+      "rls": {
+        "write": false
+      }
+    },
+    "valor_desconto": {
+      "type": "number",
+      "default": 0,
+      "rls": {
+        "write": false
+      }
+    },
+    "condicao_pagamento": {
+      "type": "string",
+      "enum": [
+        "entrada_40",
+        "integral",
+        "personalizado"
+      ],
+      "default": "entrada_40",
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ],
+      "rls": {
+        "write": false
+      }
+    },
+    "valor_entrada": {
+      "type": "number",
+      "default": 0,
+      "rls": {
+        "write": false
+      }
+    },
+    "condicoes_pagamento_descricao": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "valor_pago": {
+      "type": "number",
+      "default": 0,
+      "rls": {
+        "write": false
+      }
+    },
+    "saldo_restante": {
+      "type": "number",
+      "default": 0,
+      "rls": {
+        "write": false
+      }
+    },
+    "forma_pagamento": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "data_contratacao": {
+      "type": "string",
+      "format": "date",
+      "rls": {
+        "write": false
+      }
+    },
+    "dias_aulas": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "horarios_aulas": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "aulas_agendadas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "rls": {
+        "write": false
+      }
+    },
+    "aulas_a_combinar": {
+      "type": "number",
+      "default": 0,
+      "rls": {
+        "write": false
+      }
+    },
+    "prazo_validade": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "status_contrato": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "assinado",
+        "cancelado"
+      ],
+      "default": "pendente",
+      "rls": {
+        "write": false
+      }
+    },
+    "pdf_url": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "data_assinatura": {
+      "type": "string",
+      "format": "date",
+      "rls": {
+        "write": false
+      }
+    },
+    "observacoes": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "status_assinatura": {
+      "type": "string",
+      "enum": [
+        "gerado",
+        "aguardando_assinatura",
+        "assinado_recebido",
+        "assinatura_validada",
+        "assinatura_invalida",
+        "cancelado"
+      ],
+      "default": "gerado",
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "green",
+        "red",
+        "gray"
+      ],
+      "rls": {
+        "write": false
+      }
+    },
+    "modo_assinatura": {
+      "type": "string",
+      "enum": [
+        "govbr",
+        "assinatura_externa",
+        "aceite_eletronico"
+      ],
+      "default": "govbr",
+      "rls": {
+        "write": false
+      }
+    },
+    "pdf_assinado_url": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "hash_pdf_assinado": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "recebido_assinatura_em": {
+      "type": "string",
+      "format": "date",
+      "rls": {
+        "write": false
+      }
+    },
+    "validado_em": {
+      "type": "string",
+      "format": "date",
+      "rls": {
+        "write": false
+      }
+    },
+    "validado_por": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "historico_assinatura": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string"
+          },
+          "usuario": {
+            "type": "string"
+          },
+          "data_hora": {
+            "type": "string"
+          },
+          "detalhe": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "acao",
+          "usuario",
+          "data_hora"
+        ]
+      },
+      "rls": {
+        "write": false
+      }
+    },
+    "hash_pdf_original": {
+      "type": "string",
+      "rls": {
+        "write": false
+      }
+    },
+    "data_emissao": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local de emiss\u00e3o do contrato, usada para alinhar a numera\u00e7\u00e3o e a data impressa no PDF.",
+      "rls": {
+        "write": false
+      }
+    }
+  },
+  "required": [
+    "numero_contrato",
+    "aluno_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": false
+  }
+}

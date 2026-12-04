@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "properties": {
+    "alunoId": {
+      "type": "string"
+    },
+    "alunoNome": {
+      "type": "string"
+    },
+    "tipoContratacao": {
+      "type": "string",
+      "enum": [
+        "pacote",
+        "avulsa",
+        "personalizada"
+      ]
+    },
+    "pacoteId": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "quantidadeAulas": {
+      "type": "number"
+    },
+    "valorReferencia": {
+      "type": "number",
+      "minimum": 0
+    },
+    "valorContratado": {
+      "type": "number",
+      "minimum": 0
+    },
+    "desconto": {
+      "type": "number",
+      "default": 0
+    },
+    "dataContratacao": {
+      "type": "string",
+      "format": "date"
+    },
+    "validadeAte": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativa",
+        "concluida",
+        "cancelada"
+      ],
+      "default": "ativa"
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "alunoId",
+    "tipoContratacao",
+    "quantidadeAulas",
+    "valorReferencia",
+    "valorContratado",
+    "dataContratacao"
+  ],
+  "name": "ContratacaoAluno",
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

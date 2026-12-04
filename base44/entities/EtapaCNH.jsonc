@@ -1,0 +1,139 @@
+{
+  "name": "EtapaCNH",
+  "type": "object",
+  "properties": {
+    "codigo": {
+      "type": "string"
+    },
+    "ordem": {
+      "type": "number"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "subtitulo": {
+      "type": "string"
+    },
+    "resumo": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "o_que_e": {
+      "type": "string"
+    },
+    "explicacao_simples": {
+      "type": "string"
+    },
+    "o_que_fazer": {
+      "type": "string"
+    },
+    "como_fazer": {
+      "type": "string"
+    },
+    "onde_fazer": {
+      "type": "string"
+    },
+    "tempo_estimado": {
+      "type": "string"
+    },
+    "atencao": {
+      "type": "string"
+    },
+    "erros_comuns": {
+      "type": "string"
+    },
+    "o_que_acontece_se_der_errado": {
+      "type": "string"
+    },
+    "o_que_fazer_depois": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "INFORMATIVA",
+        "DOCUMENTO",
+        "APLICATIVO",
+        "SERVICO_OFICIAL",
+        "EXAME",
+        "CURSO",
+        "PROVA",
+        "AULA",
+        "PAGAMENTO",
+        "AGENDAMENTO",
+        "CONCLUSAO"
+      ],
+      "default": "INFORMATIVA"
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "TODAS",
+        "A",
+        "B",
+        "A_B",
+        "ACC",
+        "ACC_B"
+      ],
+      "default": "TODAS"
+    },
+    "obrigatoria": {
+      "type": "boolean",
+      "default": true
+    },
+    "ativo": {
+      "type": "boolean",
+      "default": true
+    },
+    "icone": {
+      "type": "string"
+    },
+    "fonte": {
+      "type": "string"
+    },
+    "fonte_id": {
+      "type": "string"
+    },
+    "link_oficial_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "codigo",
+    "titulo",
+    "tipo"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

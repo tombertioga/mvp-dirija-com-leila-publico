@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Dirija com Leila",
+  "short_name": "Dirija com Leila",
+  "description": "Aulas de direção em Bertioga e orientação para a primeira habilitação.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "https://media.base44.com/images/public/6a760a88f1640a4816a1521f/13c494ceb_ChatGPTImage8deagode202608_23_18.png",
+      "type": "image/png"
+    }
+  ]
+}

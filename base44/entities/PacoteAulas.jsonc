@@ -1,0 +1,86 @@
+{
+  "name": "PacoteAulas",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "PACOTE",
+        "AULA_AVULSA",
+        "SERVICO",
+        "TAXA"
+      ],
+      "default": "PACOTE"
+    },
+    "programa": {
+      "type": "string",
+      "enum": [
+        "TODOS",
+        "PRIMEIRA_HABILITACAO",
+        "APERFEICOAMENTO",
+        "EXAME_PRATICO",
+        "MEDO_DE_DIRIGIR",
+        "BALIZA",
+        "OUTRO"
+      ],
+      "default": "TODOS"
+    },
+    "quantidadeAulas": {
+      "type": "number"
+    },
+    "duracaoAulaMinutos": {
+      "type": "number",
+      "default": 60
+    },
+    "valorReferencia": {
+      "type": "number",
+      "minimum": 0
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo"
+      ],
+      "default": "ativo"
+    },
+    "validadeDias": {
+      "type": "number"
+    },
+    "ordem": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "nome",
+    "quantidadeAulas"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

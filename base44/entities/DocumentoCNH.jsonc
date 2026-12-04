@@ -1,0 +1,80 @@
+{
+  "name": "DocumentoCNH",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "quando_necessario": {
+      "type": "string"
+    },
+    "obrigatorio": {
+      "type": "boolean",
+      "default": true
+    },
+    "categoria_cnh": {
+      "type": "string",
+      "enum": [
+        "TODAS",
+        "A",
+        "B",
+        "A_B",
+        "ACC",
+        "ACC_B"
+      ],
+      "default": "TODAS"
+    },
+    "etapa_id": {
+      "type": "string"
+    },
+    "observacoes": {
+      "type": "string"
+    },
+    "fonte_id": {
+      "type": "string"
+    },
+    "data_verificacao": {
+      "type": "string",
+      "format": "date"
+    },
+    "publicado": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "nome"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.publicado": true
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Abastecimento",
+  "type": "object",
+  "properties": {
+    "veiculoId": {
+      "type": "string"
+    },
+    "fuelType": {
+      "type": "string",
+      "enum": [
+        "Gasolina",
+        "Etanol",
+        "Flex",
+        "Diesel"
+      ],
+      "default": "Gasolina"
+    },
+    "liters": {
+      "type": "number"
+    },
+    "pricePerLiter": {
+      "type": "number"
+    },
+    "totalValue": {
+      "type": "number"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "odometer": {
+      "type": "number"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "veiculoId",
+    "liters",
+    "date",
+    "odometer"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "EtapaDependencia",
+  "type": "object",
+  "properties": {
+    "etapa_id": {
+      "type": "string"
+    },
+    "etapa_codigo": {
+      "type": "string"
+    },
+    "etapa_dependencia_id": {
+      "type": "string"
+    },
+    "etapa_dependencia_codigo": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "OBRIGATORIA",
+        "RECOMENDADA",
+        "CONDICIONAL"
+      ],
+      "default": "OBRIGATORIA"
+    },
+    "obrigatoria": {
+      "type": "boolean",
+      "default": true
+    },
+    "mensagem": {
+      "type": "string"
+    },
+    "condicao_campo": {
+      "type": "string"
+    },
+    "condicao_valor": {
+      "type": "string"
+    },
+    "ativo": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "etapa_id",
+    "etapa_dependencia_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

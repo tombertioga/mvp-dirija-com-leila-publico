@@ -1,0 +1,71 @@
+{
+  "name": "FormaPagamento",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "codigo": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "dinheiro",
+        "debito",
+        "credito",
+        "transferencia",
+        "outro"
+      ],
+      "default": "pix"
+    },
+    "taxaPercentual": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "prazoRecebimentoDias": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "ordem": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo"
+      ],
+      "default": "ativo"
+    },
+    "observacao": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "nome",
+    "codigo"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

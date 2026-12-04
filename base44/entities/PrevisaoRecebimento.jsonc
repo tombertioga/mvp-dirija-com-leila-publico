@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "name": "PrevisaoRecebimento",
+  "properties": {
+    "alunoId": {
+      "type": "string"
+    },
+    "alunoNome": {
+      "type": "string"
+    },
+    "contratacaoId": {
+      "type": "string"
+    },
+    "matriculaId": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "numeroParcela": {
+      "type": "number",
+      "minimum": 1
+    },
+    "totalParcelas": {
+      "type": "number",
+      "minimum": 1
+    },
+    "valor": {
+      "type": "number",
+      "minimum": 0
+    },
+    "dataVencimento": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "pago",
+        "cancelado"
+      ],
+      "default": "pendente"
+    },
+    "dataPagamento": {
+      "type": "string",
+      "format": "date"
+    },
+    "formaPagamento": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "dinheiro",
+        "debito",
+        "credito",
+        "transferencia",
+        "outro"
+      ]
+    },
+    "recebimentoId": {
+      "type": "string"
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "alunoId",
+    "valor",
+    "dataVencimento",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

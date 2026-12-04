@@ -1,0 +1,12 @@
+{
+  "extends": "./jsconfig.json",
+  "compilerOptions": {
+    "checkJs": true
+  },
+  "include": [
+    "src/cnh/**/*.js",
+    "src/cnh/**/*.jsx",
+    "src/cnh/**/*.ts",
+    "src/cnh/**/*.tsx"
+  ]
+}

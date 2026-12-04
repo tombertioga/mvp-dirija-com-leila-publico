@@ -1,0 +1,72 @@
+{
+  "name": "ProgressoFormacaoPratica",
+  "type": "object",
+  "properties": {
+    "processo_id": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "horas_concluidas": {
+      "type": "number",
+      "default": 0
+    },
+    "observacao": {
+      "type": "string"
+    },
+    "data_conclusao": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "processo_id",
+    "categoria"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

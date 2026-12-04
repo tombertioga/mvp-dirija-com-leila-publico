@@ -1,0 +1,113 @@
+{
+  "name": "Aula",
+  "type": "object",
+  "properties": {
+    "alunoId": {
+      "type": "string"
+    },
+    "matriculaId": {
+      "type": "string"
+    },
+    "studentName": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "time": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Primeira Habilita\u00e7\u00e3o",
+        "Aperfei\u00e7oamento",
+        "Exame Pr\u00e1tico",
+        "Baliza",
+        "Outro"
+      ],
+      "default": "Primeira Habilita\u00e7\u00e3o"
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "confirmada",
+        "concluida",
+        "cancelada",
+        "remarcada",
+        "faltou"
+      ],
+      "default": "pendente"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "veiculoId": {
+      "type": "string"
+    },
+    "googleCalendarEventId": {
+      "type": "string"
+    },
+    "googleCalendarId": {
+      "type": "string"
+    },
+    "googleCalendarSyncStatus": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "sincronizado",
+        "erro"
+      ],
+      "default": "pendente"
+    },
+    "googleCalendarSyncError": {
+      "type": "string"
+    },
+    "googleCalendarSyncUpdatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "concluidaEm": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "concluidaPor": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "studentName",
+    "date",
+    "time"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
