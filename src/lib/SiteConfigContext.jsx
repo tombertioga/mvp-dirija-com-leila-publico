@@ -5,16 +5,15 @@ import { SITE as DEFAULTS, whatsappLink as defaultWhatsappLink } from "@/compone
 const SiteConfigContext = createContext(null);
 
 /**
- * Carrega a configuração do site (entidade SiteConfig) e disponibiliza
- * para todo o site público. Enquanto não carrega (ou se não há registro),
- * usa os valores padrão do site.js.
+ * O contexto do site público consulta exclusivamente SiteConfigPublic.
+ * Dados pessoais da contratada nunca devem ser carregados neste provider.
  */
 export function SiteConfigProvider({ children }) {
   const [config, setConfig] = useState(null);
 
   useEffect(() => {
     let active = true;
-    base44.entities.SiteConfig.list()
+    base44.entities.SiteConfigPublic.list()
       .then((records) => {
         if (!active) return;
         const result = /** @type {any} */ (records);
