@@ -15,7 +15,7 @@ export const SITE = {
   facebookUrl: "https://www.facebook.com/",
   address: "Atendimento em Bertioga/SP — consulte a região atendida",
   hours: "Seg. a Sáb. · 07h às 18h",
-  defaultWhatsappMessage: "Olá, Leila! Vi seu site e gostaria de informações sobre as aulas de direção em Bertioga.",
+  defaultWhatsappMessage: "Olá! Gostaria de informações sobre as aulas de direção.",
   shareTitle: "Leila Fraleoni — Instrutora Particular | Bertioga",
   shareDescription: "Aprenda a dirigir com confiança em Bertioga.",
 };
