@@ -13,7 +13,7 @@ import { jsPDF } from "jspdf";
  */
 
 const LOGO_URL =
-  "https://base44.app/api/apps/6a760a88f1640a4816a1521f/files/mp/public/6a760a88f1640a4816a1521f/ab6a6eb96_logo-leila-fraleoni-contrato.png";
+  "";
 /** @type {[number, number, number]} */
 const PETROL = [12, 72, 79];
 /** @type {[number, number, number]} */
