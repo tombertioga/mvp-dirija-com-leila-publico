@@ -119,11 +119,12 @@ export default function Configuracoes() {
       const publicPayload = Object.fromEntries(PUBLIC_KEYS.map((key) => [key, form[key] ?? ""]));
       const privatePayload = Object.fromEntries(PRIVATE_KEYS.map((key) => [key, form[key] ?? ""]));
       const publicRec = await salvarEntidade(base44.entities.SiteConfigPublic, publicRecordId, publicPayload);
-      const privateRec = await salvarEntidade(base44.entities.SiteConfigPrivate, privateRecordId, privatePayload);
       if (publicRec?.id) setPublicRecordId(publicRec.id);
-      if (privateRec?.id) setPrivateRecordId(privateRec.id);
-      // O provider recebe exclusivamente os campos públicos.
+      // Atualiza o site assim que a parte pública é persistida.
       setConfig(publicRec);
+
+      const privateRec = await salvarEntidade(base44.entities.SiteConfigPrivate, privateRecordId, privatePayload);
+      if (privateRec?.id) setPrivateRecordId(privateRec.id);
       setSaved(true);
     } catch {
       setError("Não foi possível salvar as configurações separadas. Verifique as permissões e tente novamente; se a falha persistir, confira os registros antes de repetir.");
