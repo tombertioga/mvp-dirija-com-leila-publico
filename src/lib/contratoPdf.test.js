@@ -14,14 +14,14 @@ const CONTRATO = {
   numero_contrato: "CT-2026-0042",
   numero_matricula: "DCL-2026-000007",
   versao: 2,
-  aluno_nome: "Marina Souza",
-  aluno_cpf: "123.456.789-09",
-  aluno_telefone: "(13) 99999-9999",
-  aluno_endereco: "Rua das Palmeiras, 120 — Centro — Bertioga/SP — 11200-000",
-  contratada_nome: "Leila Fraleoni",
-  contratada_cpf: "987.654.321-00",
-  contratada_telefone: "(13) 99159-8450",
-  contratada_endereco: "Rua Exemplo, 10, Centro, Bertioga/SP, 11200-000",
+  aluno_nome: "Aluna Exemplo",
+  aluno_cpf: "000.000.000-00",
+  aluno_telefone: "(00) 00000-0000",
+  aluno_endereco: "Rua Exemplo, 000 — Centro — Cidade/UF — 00000-000",
+  contratada_nome: "Instrutora Exemplo",
+  contratada_cpf: "000.000.000-00",
+  contratada_telefone: "(00) 00000-0000",
+  contratada_endereco: "Rua Exemplo, 000, Centro, Cidade/UF, 00000-000",
   contratada_nome_comercial: "Dirija com Leila",
   modalidade: "CARRO",
   plano_nome: "Pacote de 10 aulas",
@@ -76,7 +76,7 @@ describe("gerarPdfContrato", () => {
   it("inclui certificado de aceite eletrônico quando o aceite é registrado", async () => {
     const semAceite = await gerarPdfContrato(CONTRATO);
     const comAceite = await gerarPdfContrato(CONTRATO, {
-      aceite: { nome: "Marina Souza", cpf: "123.456.789-09", dataHora: "2026-11-03T11:00:00-03:00" },
+      aceite: { nome: "Aluna Exemplo", cpf: "000.000.000-00", dataHora: "2026-11-03T11:00:00-03:00" },
     });
     expect(comAceite.getNumberOfPages()).toBeGreaterThanOrEqual(semAceite.getNumberOfPages());
     const bytes = Buffer.from(comAceite.output("arraybuffer"));
