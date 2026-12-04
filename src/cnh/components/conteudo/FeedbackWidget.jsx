@@ -6,10 +6,12 @@ import { base44 } from "@/api/base44Client";
 export default function FeedbackWidget({ conteudoId, autenticado }) {
   const [enviado, setEnviado] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState("");
 
   const enviar = async (tipo) => {
     if (!autenticado || loading) return;
     setLoading(true);
+    setErro("");
     try {
       await base44.functions.invoke("registrarFeedbackConteudo", {
         conteudo_id: conteudoId,
@@ -17,7 +19,7 @@ export default function FeedbackWidget({ conteudoId, autenticado }) {
       });
       setEnviado(true);
     } catch {
-      setEnviado(true);
+      setErro("Não foi possível registrar seu feedback. Tente novamente.");
     } finally {
       setLoading(false);
     }
@@ -51,6 +53,9 @@ export default function FeedbackWidget({ conteudoId, autenticado }) {
               <ThumbsDown className="h-5 w-5" /> Não
             </button>
           </div>
+          {erro && (
+            <p role="alert" className="mt-3 text-sm text-destructive">{erro}</p>
+          )}
           {!autenticado && (
             <p className="mt-3 text-sm text-muted-foreground">
               Entre para enviar uma{" "}
