@@ -3,8 +3,8 @@ import { transicaoAssinatura } from './base44/shared/assinaturaContrato.ts';
 
 const base = {
   id: 'contrato-1',
-  aluno_nome: 'Maria da Silva',
-  aluno_cpf: '123.456.789-00',
+  aluno_nome: 'Aluna Exemplo',
+  aluno_cpf: '000.000.000-00',
   status_contrato: 'pendente',
   status_assinatura: 'gerado',
   pdf_url: 'private://contrato-original.pdf',
@@ -66,13 +66,13 @@ describe('transicaoAssinatura', () => {
 
   it('exige identidade correta no servidor para aceite eletrônico', () => {
     expect(() => transicaoAssinatura(base, 'aceite_eletronico', {
-      nome: 'Outra Pessoa', cpf: '12345678900', file_uri: 'private://pdf', hash: 'a'.repeat(64),
+      nome: 'Outra Pessoa', cpf: '00000000000', file_uri: 'private://pdf', hash: 'a'.repeat(64),
     }, 'Leila')).toThrow(/não correspondem/i);
   });
 
   it('aceita identidade correta e grava ator de auditoria do servidor', () => {
     const r = transicaoAssinatura(base, 'aceite_eletronico', {
-      nome: 'Maria da Silva', cpf: '12345678900', file_uri: 'private://pdf', hash: 'a'.repeat(64),
+      nome: 'Aluna Exemplo', cpf: '00000000000', file_uri: 'private://pdf', hash: 'a'.repeat(64),
     }, 'Leila', '2026-12-04T12:00:00.000Z');
     expect(r.patch.status_assinatura).toBe('assinado_recebido');
     expect(r.patch.historico_assinatura[0].usuario).toBe('Leila');
@@ -87,8 +87,8 @@ describe('transicaoAssinatura', () => {
       hash_pdf_assinado: 'c'.repeat(64),
       historico_assinatura: [{ acao: 'invalidacao', usuario: 'Leila', data_hora: '2026-12-04T10:00:00.000Z' }],
     }, 'aceite_eletronico', {
-      nome: 'Maria da Silva',
-      cpf: '12345678900',
+      nome: 'Aluna Exemplo',
+      cpf: '00000000000',
       file_uri: 'private://aceite-novo.pdf',
       hash: 'd'.repeat(64),
     }, 'Leila', '2026-12-04T12:00:00.000Z');
