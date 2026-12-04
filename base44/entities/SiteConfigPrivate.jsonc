@@ -1,0 +1,16 @@
+{
+  "name": "SiteConfigPrivate",
+  "type": "object",
+  "properties": {
+    "fullName": { "type": "string" },
+    "cpfContratada": { "type": "string" },
+    "enderecoContratada": { "type": "string" }
+  },
+  "required": ["fullName", "cpfContratada", "enderecoContratada"],
+  "rls": {
+    "read": { "user_condition": { "role": "admin" } },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}
