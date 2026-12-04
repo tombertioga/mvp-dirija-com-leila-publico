@@ -22,7 +22,7 @@ const CONTRATO = {
   contratada_cpf: "000.000.000-00",
   contratada_telefone: "(00) 00000-0000",
   contratada_endereco: "Rua Exemplo, 000, Centro, Cidade/UF, 00000-000",
-  contratada_nome_comercial: "Dirija com Leila",
+  contratada_nome_comercial: "Escola Exemplo",
   modalidade: "CARRO",
   plano_nome: "Pacote de 10 aulas",
   quantidade_aulas: 10,
