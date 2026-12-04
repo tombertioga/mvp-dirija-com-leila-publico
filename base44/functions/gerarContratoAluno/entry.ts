@@ -67,16 +67,27 @@ function dataEmissaoDoContrato(contrato: any): string {
   return numero ? `${numero[1]}-${numero[2]}-${numero[3]}` : hojeSP();
 }
 
-/** Dados da CONTRATADA a partir do cadastro central (SiteConfig). */
+/** Dados da CONTRATADA: privados no backend; fallback legado apenas durante migração. */
 async function obterContratada(base44: any) {
-  const registros = listar(await base44.asServiceRole.entities.SiteConfig.list({ limit: 10 }));
-  const cfg = registros[0] || {};
+  const privados = listar(await base44.asServiceRole.entities.SiteConfigPrivate.list({ limit: 10 }));
+  const publicos = listar(await base44.asServiceRole.entities.SiteConfigPublic.list({ limit: 10 }));
+  const cfgPrivada = privados[0] || {};
+  const cfgPublica = publicos[0] || {};
+
+  // Compatibilidade temporária: contratos continuam emitidos antes da
+  // migração dos registros antigos. A leitura legada ocorre somente no backend.
+  let legado: any = {};
+  if (!texto(cfgPrivada.fullName) || !texto(cfgPrivada.cpfContratada) || !texto(cfgPrivada.enderecoContratada)) {
+    const registrosLegados = listar(await base44.asServiceRole.entities.SiteConfig.list({ limit: 10 }));
+    legado = registrosLegados[0] || {};
+  }
+
   return {
-    nome: texto(cfg.fullName),
-    nomeComercial: texto(cfg.nomeComercial) || 'Dirija com Leila',
-    cpf: texto(cfg.cpfContratada),
-    telefone: texto(cfg.whatsappNumber) || texto(cfg.phoneDisplay),
-    endereco: texto(cfg.enderecoContratada) || texto(cfg.address),
+    nome: texto(cfgPrivada.fullName) || texto(legado.fullName),
+    nomeComercial: texto(cfgPublica.nomeComercial) || texto(legado.nomeComercial) || 'Dirija com Leila',
+    cpf: texto(cfgPrivada.cpfContratada) || texto(legado.cpfContratada),
+    telefone: texto(cfgPublica.whatsappNumber) || texto(cfgPublica.phoneDisplay) || texto(legado.whatsappNumber) || texto(legado.phoneDisplay),
+    endereco: texto(cfgPrivada.enderecoContratada) || texto(legado.enderecoContratada),
   };
 }
 
