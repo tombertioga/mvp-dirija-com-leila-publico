@@ -92,6 +92,8 @@ describe("sincronização Google Calendar da função agendarAulaAluno", () => {
     const base44 = base44Mock();
     await expect(sincronizarEventoGoogle(base44, { ...aula, date: "04/12/2026" })).rejects.toThrow(/data ou horário/i);
     await expect(sincronizarEventoGoogle(base44, { ...aula, time: "25:99" })).rejects.toThrow(/data ou horário/i);
+    await expect(sincronizarEventoGoogle(base44, { ...aula, date: "2026-02-30" })).rejects.toThrow(/data ou horário/i);
+    await expect(sincronizarEventoGoogle(base44, { ...aula, time: "10:60" })).rejects.toThrow(/data ou horário/i);
   });
 
   it("não grava sincronização quando a API do Google retorna erro", async () => {
