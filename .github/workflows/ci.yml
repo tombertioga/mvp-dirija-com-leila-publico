@@ -1,0 +1,48 @@
+name: CI - Testes e build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "ci/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Testes automatizados, cobertura e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar provedor de cobertura do Vitest
+        run: npm install --no-save @vitest/coverage-v8@5.0.5
+
+      - name: Executar testes automatizados e medir cobertura
+        run: npx vitest run --coverage.enabled --coverage.provider=v8 --coverage.reporter=text --coverage.reporter=lcov --coverage.reporter=json-summary
+
+      - name: Publicar relatório de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-testes
+          path: |
+            coverage/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Gerar build de produção
+        run: npm run build
