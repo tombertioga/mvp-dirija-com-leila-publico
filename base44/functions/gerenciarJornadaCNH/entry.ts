@@ -6,6 +6,10 @@ const STATUS_PERMITIDOS = new Set([
 ]);
 const FORMAS_TEORICAS = new Set(['CNH_BRASIL', 'AUTOESCOLA', 'OUTRO', 'NAO_DEFINIDO']);
 
+function normalizarCodigo(valor: unknown): string {
+  return typeof valor === 'string' ? valor.trim().toUpperCase().replace(/[\s/-]+/g, '_') : '';
+}
+
 function dataValida(valor: unknown): valor is string {
   if (typeof valor !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
   const data = new Date(`${valor}T00:00:00.000Z`);
@@ -115,6 +119,17 @@ export default async function (req: Request): Promise<Response> {
       );
       if (!etapa) return Response.json({ error: 'Etapa de referência não encontrada.' }, { status: 404 });
 
+      const categoriaProcesso = normalizarCodigo(encontrado.processo.categoria_codigo);
+      const categoriaEtapa = normalizarCodigo(etapa.categoria || 'TODAS');
+      const etapaAplicavel =
+        categoriaEtapa === 'TODAS' ||
+        (categoriaEtapa === 'A' && ['A', 'A_B'].includes(categoriaProcesso)) ||
+        (categoriaEtapa === 'B' && ['B', 'A_B'].includes(categoriaProcesso)) ||
+        (categoriaEtapa === 'A_B' && categoriaProcesso === 'A_B');
+      if (!etapaAplicavel) {
+        return Response.json({ error: 'Esta etapa não pertence à categoria da sua jornada.' }, { status: 409 });
+      }
+
       const [todosProgressos, dependenciasAtivas] = await Promise.all([
         service.entities.ProgressoEtapa.filter({ processo_id: encontrado.processo.id }),
         service.entities.EtapaDependencia.filter({ ativo: true }),
@@ -143,7 +158,7 @@ export default async function (req: Request): Promise<Response> {
       }
 
       if (status === 'CONCLUIDA' && etapa.codigo === '15' &&
-          String(encontrado.processo.categoria_codigo || '').trim().toUpperCase().replace(/[\s/-]+/g, '_') === 'A_B') {
+          categoriaProcesso === 'A_B') {
         const formacoes = await service.entities.ProgressoFormacaoPratica.filter({ processo_id: encontrado.processo.id });
         const completas = ['A', 'B'].every((codigo) =>
           (Array.isArray(formacoes) ? formacoes : []).some((registro: any) =>
