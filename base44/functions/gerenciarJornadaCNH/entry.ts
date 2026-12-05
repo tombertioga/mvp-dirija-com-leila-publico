@@ -109,6 +109,53 @@ export default async function (req: Request): Promise<Response> {
       if (!encontrado) return Response.json({ error: 'Etapa não encontrada para este usuário.' }, { status: 404 });
       const status = acao === 'marcar_etapa_concluida' ? 'CONCLUIDA' : body.status;
       if (!STATUS_PERMITIDOS.has(status)) return Response.json({ error: 'Status inválido.' }, { status: 400 });
+
+      const etapa = await service.entities.EtapaCNH.get(encontrado.progresso.etapa_id).catch(
+        (error: any) => error?.status === 404 ? null : Promise.reject(error),
+      );
+      if (!etapa) return Response.json({ error: 'Etapa de referência não encontrada.' }, { status: 404 });
+
+      const [todosProgressos, etapasAtivas, dependenciasAtivas] = await Promise.all([
+        service.entities.ProgressoEtapa.filter({ processo_id: encontrado.processo.id }),
+        service.entities.EtapaCNH.filter({ ativo: true }),
+        service.entities.EtapaDependencia.filter({ ativo: true }),
+      ]);
+      const progressos = Array.isArray(todosProgressos) ? todosProgressos : [];
+      const progressosMap = Object.fromEntries(progressos.map((item: any) => [item.etapa_codigo, item]));
+      const statusEfetivo = resolverStatusEtapa(
+        etapa,
+        { ...encontrado.progresso, status: 'NAO_INICIADA' },
+        Array.isArray(dependenciasAtivas) ? dependenciasAtivas : [],
+        progressosMap,
+        encontrado.processo,
+      );
+
+      if (status === 'CONCLUIDA' && statusEfetivo === 'BLOQUEADA') {
+        return Response.json({ error: 'Conclua as etapas obrigatórias anteriores antes de concluir esta etapa.' }, { status: 409 });
+      }
+      if (status === 'CONCLUIDA' && statusEfetivo === 'NAO_APLICAVEL') {
+        return Response.json({ error: 'Esta etapa não se aplica ao processo informado.' }, { status: 409 });
+      }
+      if (status === 'NAO_APLICAVEL' && statusEfetivo !== 'NAO_APLICAVEL') {
+        return Response.json({ error: 'Esta etapa ainda é aplicável ao seu processo.' }, { status: 409 });
+      }
+      if (['DISPONIVEL', 'EM_ANDAMENTO'].includes(status) && ['BLOQUEADA', 'NAO_APLICAVEL'].includes(statusEfetivo)) {
+        return Response.json({ error: 'O status solicitado não é permitido para esta etapa neste momento.' }, { status: 409 });
+      }
+
+      if (status === 'CONCLUIDA' && etapa.codigo === '15' &&
+          String(encontrado.processo.categoria_codigo || '').trim().toUpperCase().replace(/[\\s/-]+/g, '_') === 'A_B') {
+        const formacoes = await service.entities.ProgressoFormacaoPratica.filter({ processo_id: encontrado.processo.id });
+        const completas = ['A', 'B'].every((codigo) =>
+          (Array.isArray(formacoes) ? formacoes : []).some((registro: any) =>
+            registro.categoria === codigo && Number(registro.horas_concluidas) >= 2
+          )
+        );
+        if (!completas) {
+          return Response.json({ error: 'Registre as duas formações práticas antes de concluir esta etapa.' }, { status: 409 });
+        }
+      }
+
       const hoje = new Date();
       const data = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
       const patch: Record<string, any> = { status };
