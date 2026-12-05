@@ -1,10 +1,32 @@
 const TIMEZONE = 'America/Sao_Paulo';
 
 function eventDateTime(date: string, time: string): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) {
+  const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || '');
+  const timeMatch = /^(\d{2}):(\d{2})$/.exec(time || '');
+  if (!dateMatch || !timeMatch) {
     throw new Error('Data ou horário da aula inválido');
   }
-  return new Date(`${date}T${time}:00-03:00`).toISOString();
+
+  const [, yearText, monthText, dayText] = dateMatch;
+  const [, hourText, minuteText] = timeMatch;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const hour = Number(hourText);
+  const minute = Number(minuteText);
+
+  const calendarDate = new Date(Date.UTC(year, month - 1, day));
+  const validDate =
+    calendarDate.getUTCFullYear() === year &&
+    calendarDate.getUTCMonth() === month - 1 &&
+    calendarDate.getUTCDate() === day;
+  const validTime = hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59;
+
+  if (!validDate || !validTime) {
+    throw new Error('Data ou horário da aula inválido');
+  }
+
+  return new Date(date + 'T' + time + ':00-03:00').toISOString();
 }
 
 async function deterministicEventId(aulaId: string): Promise<string> {
