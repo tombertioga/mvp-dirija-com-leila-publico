@@ -92,13 +92,14 @@ export default async function (req: Request): Promise<Response> {
       });
     }
 
+    const categoriaDoProcesso = normalizarCodigo(processo.categoria_codigo);
     const etapasTodas = await service.entities.EtapaCNH.filter({ ativo: true });
     const etapasAplicaveis = (Array.isArray(etapasTodas) ? etapasTodas : []).filter((etapa: any) => {
       const categoriaEtapa = normalizarCodigo(etapa.categoria || 'TODAS');
       if (categoriaEtapa === 'TODAS') return true;
-      if (categoriaEtapa === 'A') return categoriaCodigo === 'A' || categoriaCodigo === 'A_B';
-      if (categoriaEtapa === 'B') return categoriaCodigo === 'B' || categoriaCodigo === 'A_B';
-      if (categoriaEtapa === 'A_B') return categoriaCodigo === 'A_B';
+      if (categoriaEtapa === 'A') return categoriaDoProcesso === 'A' || categoriaDoProcesso === 'A_B';
+      if (categoriaEtapa === 'B') return categoriaDoProcesso === 'B' || categoriaDoProcesso === 'A_B';
+      if (categoriaEtapa === 'A_B') return categoriaDoProcesso === 'A_B';
       return false;
     }).sort((a: any, b: any) => (Number(a.ordem) || 0) - (Number(b.ordem) || 0));
 
