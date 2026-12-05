@@ -92,7 +92,7 @@ export default async function (req: Request): Promise<Response> {
       });
     }
 
-    const categoriaDoProcesso = normalizarCodigo(processo.categoria_codigo);
+    const categoriaDoProcesso = normalizarCodigo(processo.categoria_codigo || categoria.codigo || categoriaCodigo);
     const etapasTodas = await service.entities.EtapaCNH.filter({ ativo: true });
     const etapasAplicaveis = (Array.isArray(etapasTodas) ? etapasTodas : []).filter((etapa: any) => {
       const categoriaEtapa = normalizarCodigo(etapa.categoria || 'TODAS');
