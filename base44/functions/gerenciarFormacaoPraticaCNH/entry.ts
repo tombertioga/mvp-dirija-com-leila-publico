@@ -77,12 +77,14 @@ export default async function (req: Request): Promise<Response> {
       categoria,
       horas_concluidas: horas,
       data_conclusao: horas >= LIMITE_HORAS ? dataHoje : null,
-      created_by_id: user.id,
     };
     if (registrosExistentes.length === 1) {
       await service.entities.ProgressoFormacaoPratica.update(registrosExistentes[0].id, payload);
     } else {
-      await service.entities.ProgressoFormacaoPratica.create(payload);
+      await service.entities.ProgressoFormacaoPratica.create({
+        ...payload,
+        created_by_id: user.id,
+      });
     }
 
     const registrosAtualizados = await service.entities.ProgressoFormacaoPratica.filter({ processo_id: processo.id });
