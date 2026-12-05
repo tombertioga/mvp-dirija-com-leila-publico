@@ -3,6 +3,10 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 const CATEGORIAS = new Set(['A', 'B']);
 const LIMITE_HORAS = 2;
 
+function normalizarCodigo(valor: unknown): string {
+  return typeof valor === 'string' ? valor.trim().toUpperCase().replace(/[\\s/-]+/g, '_') : '';
+}
+
 export default async function (req: Request): Promise<Response> {
   if (req.method !== 'POST') {
     return Response.json({ error: 'Método não permitido' }, { status: 405, headers: { Allow: 'POST' } });
@@ -53,7 +57,7 @@ export default async function (req: Request): Promise<Response> {
     if (!etapa || etapa.codigo !== '15') {
       return Response.json({ error: 'Acompanhamento prático só pode ser vinculado à etapa de aulas práticas.' }, { status: 400 });
     }
-    if (processo.categoria_codigo !== 'A_B') {
+    if (normalizarCodigo(processo.categoria_codigo) !== 'A_B') {
       return Response.json({ error: 'O acompanhamento separado está disponível apenas para processos das categorias A e B.' }, { status: 409 });
     }
 
