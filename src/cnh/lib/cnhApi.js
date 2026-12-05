@@ -245,43 +245,30 @@ export async function loadEtapaDetalheData(etapaCodigo, fonteReferencia) {
 
 /** Carrega o acompanhamento independente das formações A e B. */
 export async function loadProgressoFormacaoPratica(processoId) {
-  return base44.entities.ProgressoFormacaoPratica.filter({ processo_id: processoId });
+  const response = await base44.functions.invoke("gerenciarFormacaoPraticaCNH", {
+    acao: "listar",
+    processo_id: processoId,
+  });
+  const data = response?.data ?? response;
+  if (!data?.ok || !Array.isArray(data.registros)) {
+    throw new Error(data?.error || "Não foi possível carregar o acompanhamento prático.");
+  }
+  return data.registros;
 }
 
 /** Salva as horas de uma categoria prática e sincroniza a etapa geral. */
 export async function salvarProgressoFormacaoPratica({ processoId, categoria, horasConcluidas, progressoEtapaId }) {
-  await exigirProcessoDoUsuario(processoId);
-  const etapa = await exigirEtapaDoUsuario(progressoEtapaId);
-  if (etapa.processo_id !== processoId) {
-    throw new Error("A etapa informada não pertence a este processo.");
-  }
-  if (!["A", "B"].includes(categoria)) throw new Error("Categoria prática inválida.");
-  const horas = Math.max(0, Math.min(2, Number(horasConcluidas) || 0));
-  const existentes = await base44.entities.ProgressoFormacaoPratica.filter({ processo_id: processoId, categoria });
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  const payload = { processo_id: processoId, categoria, horas_concluidas: horas, data_conclusao: horas >= 2 ? today : null };
-
-  if (existentes.length > 0) {
-    await base44.entities.ProgressoFormacaoPratica.update(existentes[0].id, payload);
-  } else {
-    await base44.entities.ProgressoFormacaoPratica.create(payload);
-  }
-
-  const registros = await base44.entities.ProgressoFormacaoPratica.filter({ processo_id: processoId });
-  const completas = ["A", "B"].every((codigo) =>
-    registros.some((registro) => registro.categoria === codigo && Number(registro.horas_concluidas) >= 2)
-  );
-  if (completas) {
-    await marcarEtapaConcluida(progressoEtapaId);
-  } else {
-    const horasTotais = registros.reduce((total, registro) => total + Math.max(0, Math.min(2, Number(registro.horas_concluidas) || 0)), 0);
-    await base44.entities.ProgressoEtapa.update(progressoEtapaId, {
-      status: "EM_ANDAMENTO",
-      percentual: Math.round((horasTotais / 4) * 100),
-      data_conclusao: null,
-    });
+  const response = await base44.functions.invoke("gerenciarFormacaoPraticaCNH", {
+    acao: "salvar",
+    processo_id: processoId,
+    categoria,
+    horas_concluidas: horasConcluidas,
+    progresso_etapa_id: progressoEtapaId,
+  });
+  const data = response?.data ?? response;
+  if (!data?.ok || !Array.isArray(data.registros)) {
+    throw new Error(data?.error || "Não foi possível salvar o acompanhamento prático.");
   }
   await atualizarProgressoProcesso(processoId);
-  return registros;
+  return data.registros;
 }
