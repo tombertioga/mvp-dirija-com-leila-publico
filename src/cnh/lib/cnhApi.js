@@ -135,76 +135,58 @@ export async function criarJornada(respostas) {
  * Marca uma etapa como concluída.
  */
 export async function marcarEtapaConcluida(progressoId) {
-  await exigirEtapaDoUsuario(progressoId);
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  await base44.entities.ProgressoEtapa.update(progressoId, {
-    status: "CONCLUIDA",
-    percentual: 100,
-    data_conclusao: today,
+  const response = await base44.functions.invoke("gerenciarJornadaCNH", {
+    acao: "marcar_etapa_concluida",
+    progresso_id: progressoId,
   });
+  const data = response?.data ?? response;
+  if (!data?.ok) throw new Error(data?.error || "Não foi possível concluir a etapa.");
 }
 
 /**
  * Altera o status de uma etapa.
  */
 export async function alterarStatusEtapa(progressoId, novoStatus) {
-  await exigirEtapaDoUsuario(progressoId);
-  const updateData = { status: novoStatus };
-  if (novoStatus === "CONCLUIDA") {
-    const now = new Date();
-    updateData.percentual = 100;
-    updateData.data_conclusao = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  } else if (novoStatus === "NAO_INICIADA" || novoStatus === "DISPONIVEL") {
-    updateData.percentual = 0;
-    updateData.data_conclusao = null;
-  }
-  await base44.entities.ProgressoEtapa.update(progressoId, updateData);
+  const response = await base44.functions.invoke("gerenciarJornadaCNH", {
+    acao: "alterar_status_etapa",
+    progresso_id: progressoId,
+    status: novoStatus,
+  });
+  const data = response?.data ?? response;
+  if (!data?.ok) throw new Error(data?.error || "Não foi possível atualizar o status da etapa.");
 }
 
 /**
  * Recalcula e atualiza o percentual de progresso do processo.
  */
 export async function atualizarFormaCursoTeorico(processoId, forma) {
-  if (!["CNH_BRASIL", "AUTOESCOLA", "NAO_DEFINIDO"].includes(forma)) {
-    throw new Error("Modalidade de curso teórico inválida.");
-  }
-  await exigirProcessoDoUsuario(processoId);
-  await base44.entities.ProcessoCNH.update(processoId, {
-    forma_curso_teorico: forma,
-    data_ultima_atualizacao: new Date().toISOString(),
+  const response = await base44.functions.invoke("gerenciarJornadaCNH", {
+    acao: "atualizar_forma_curso_teorico",
+    processo_id: processoId,
+    forma,
   });
+  const data = response?.data ?? response;
+  if (!data?.ok) throw new Error(data?.error || "Não foi possível salvar a modalidade do curso teórico.");
 }
 
 export async function atualizarDataInicioProcesso(processoId, data) {
-  if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(data) ||
-    Number.isNaN(Date.parse(data)) ||
-    new Date(`${data}T00:00:00Z`).toISOString().slice(0, 10) !== data
-  ) {
-    throw new Error("Informe uma data válida para o início do processo.");
-  }
-  await exigirProcessoDoUsuario(processoId);
-  await base44.entities.ProcessoCNH.update(processoId, {
-    data_inicio_processo: data,
-    data_ultima_atualizacao: new Date().toISOString(),
+  const response = await base44.functions.invoke("gerenciarJornadaCNH", {
+    acao: "atualizar_data_inicio_processo",
+    processo_id: processoId,
+    data,
   });
+  const result = response?.data ?? response;
+  if (!result?.ok) throw new Error(result?.error || "Não foi possível salvar a data de início.");
 }
 
 export async function atualizarProgressoProcesso(processoId) {
-  await exigirProcessoDoUsuario(processoId);
-  const [progressos, etapas, dependencias, processo] = await Promise.all([
-    base44.entities.ProgressoEtapa.filter({ processo_id: processoId }),
-    base44.entities.EtapaCNH.filter({ ativo: true }),
-    base44.entities.EtapaDependencia.filter({ ativo: true }),
-    base44.entities.ProcessoCNH.get(processoId),
-  ]);
-  const percentual = calcularProgresso(progressos, etapas, dependencias, processo);
-  await base44.entities.ProcessoCNH.update(processoId, {
-    percentual_progresso: percentual,
-    data_ultima_atualizacao: new Date().toISOString(),
+  const response = await base44.functions.invoke("gerenciarJornadaCNH", {
+    acao: "atualizar_progresso_processo",
+    processo_id: processoId,
   });
-  return percentual;
+  const data = response?.data ?? response;
+  if (!data?.ok) throw new Error(data?.error || "Não foi possível atualizar o progresso da jornada.");
+  return data.percentual;
 }
 
 /**
