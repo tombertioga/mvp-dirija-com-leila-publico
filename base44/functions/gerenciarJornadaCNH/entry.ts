@@ -115,9 +115,8 @@ export default async function (req: Request): Promise<Response> {
       );
       if (!etapa) return Response.json({ error: 'Etapa de referência não encontrada.' }, { status: 404 });
 
-      const [todosProgressos, etapasAtivas, dependenciasAtivas] = await Promise.all([
+      const [todosProgressos, dependenciasAtivas] = await Promise.all([
         service.entities.ProgressoEtapa.filter({ processo_id: encontrado.processo.id }),
-        service.entities.EtapaCNH.filter({ ativo: true }),
         service.entities.EtapaDependencia.filter({ ativo: true }),
       ]);
       const progressos = Array.isArray(todosProgressos) ? todosProgressos : [];
@@ -144,7 +143,7 @@ export default async function (req: Request): Promise<Response> {
       }
 
       if (status === 'CONCLUIDA' && etapa.codigo === '15' &&
-          String(encontrado.processo.categoria_codigo || '').trim().toUpperCase().replace(/[\\s/-]+/g, '_') === 'A_B') {
+          String(encontrado.processo.categoria_codigo || '').trim().toUpperCase().replace(/[\s/-]+/g, '_') === 'A_B') {
         const formacoes = await service.entities.ProgressoFormacaoPratica.filter({ processo_id: encontrado.processo.id });
         const completas = ['A', 'B'].every((codigo) =>
           (Array.isArray(formacoes) ? formacoes : []).some((registro: any) =>
