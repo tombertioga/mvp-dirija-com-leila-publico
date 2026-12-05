@@ -29,7 +29,7 @@ jobs:
         run: npm ci
 
       - name: Instalar provedor de cobertura do Vitest
-        run: npm install --no-save --package-lock=false @vitest/coverage-v8@5.0.5
+        run: npm install --no-save @vitest/coverage-v8@5.0.5
 
       - name: Executar testes automatizados e medir cobertura
         run: npx vitest run --coverage.enabled --coverage.provider=v8 --coverage.reporter=text --coverage.reporter=lcov --coverage.reporter=json-summary
