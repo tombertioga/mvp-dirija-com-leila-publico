@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   quality:
-    name: Testes automatizados e build
+    name: Testes automatizados, cobertura e build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Baixar código
@@ -28,8 +28,21 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      - name: Executar testes automatizados
-        run: npm test
+      - name: Instalar provedor de cobertura do Vitest
+        run: npm install --no-save --package-lock=false @vitest/coverage-v8@5.0.5
+
+      - name: Executar testes automatizados e medir cobertura
+        run: npx vitest run --coverage.enabled --coverage.provider=v8 --coverage.reporter=text --coverage.reporter=lcov --coverage.reporter=json-summary
+
+      - name: Publicar relatório de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-testes
+          path: |
+            coverage/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Gerar build de produção
         run: npm run build
