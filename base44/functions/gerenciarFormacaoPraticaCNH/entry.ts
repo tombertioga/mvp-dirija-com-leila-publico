@@ -4,7 +4,7 @@ const CATEGORIAS = new Set(['A', 'B']);
 const LIMITE_HORAS = 2;
 
 function normalizarCodigo(valor: unknown): string {
-  return typeof valor === 'string' ? valor.trim().toUpperCase().replace(/[\\s/-]+/g, '_') : '';
+  return typeof valor === 'string' ? valor.trim().toUpperCase().replace(/[\s/-]+/g, '_') : '';
 }
 
 export default async function (req: Request): Promise<Response> {
