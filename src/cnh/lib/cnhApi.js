@@ -1,5 +1,4 @@
 import { base44 } from "@/api/base44Client";
-import { calcularProgresso } from "./jornadaLogic";
 import { filtrarCategoriasVisiveis, normalizarCodigo } from "./categoriasDisponiveis";
 
 /**
