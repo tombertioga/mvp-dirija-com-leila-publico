@@ -115,62 +115,20 @@ async function exigirEtapaDoUsuario(progressoId) {
  * Cria a jornada do usuário: ProcessoCNH + ProgressoEtapa para todas as etapas.
  */
 export async function criarJornada(respostas) {
-  const existing = await getProcessoAtivo();
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  const situacoes = {
-    NAO_SEI: "Ainda não começou",
-    INICIO: "Está começando",
-    ANDAMENTO: "Já realizou algumas etapas",
-    PERDIDO: "Não sabe em qual etapa parou",
-  };
-
-  const processo = existing || await base44.entities.ProcessoCNH.create({
-    categoria_id: respostas.categoria_id,
-    categoria_codigo: respostas.categoria_codigo,
-    estado: "SP",
-    status: "ATIVO",
-    data_inicio_jornada: today,
-    data_inicio_processo: respostas.data_inicio || null,
-    origem_processo: respostas.origem_processo || "NAO_SEI",
-    forma_curso_teorico: respostas.forma_curso_teorico || "NAO_DEFINIDO",
-    forma_curso_pratico: respostas.forma_curso_pratico || "NAO_DEFINIDO",
-    observacoes: respostas.situacao ? `Situação informada no cadastro: ${situacoes[respostas.situacao] || respostas.situacao}` : "",
-    percentual_progresso: 0,
-    data_ultima_atualizacao: new Date().toISOString(),
-    ativo: true,
+  const response = await base44.functions.invoke("criarJornadaCNH", {
+    categoria_id: respostas?.categoria_id,
+    categoria_codigo: respostas?.categoria_codigo,
+    data_inicio: respostas?.data_inicio || null,
+    origem_processo: respostas?.origem_processo || "NAO_SEI",
+    forma_curso_teorico: respostas?.forma_curso_teorico || "NAO_DEFINIDO",
+    forma_curso_pratico: respostas?.forma_curso_pratico || "NAO_DEFINIDO",
+    situacao: respostas?.situacao || "",
   });
-
-  const allEtapas = await base44.entities.EtapaCNH.filter({ ativo: true });
-  const catProcNorm = normalizarCodigo(processo.categoria_codigo || respostas.categoria_codigo);
-  // Filtra etapas aplicáveis à categoria escolhida
-  const etapas = allEtapas.filter((e) => {
-    const cat = normalizarCodigo(e.categoria || "TODAS");
-    if (cat === "TODAS") return true;
-    if (cat === "A") return catProcNorm === "A" || catProcNorm === "A_B";
-    if (cat === "B") return catProcNorm === "B" || catProcNorm === "A_B";
-    if (cat === "A_B") return catProcNorm === "A_B";
-    if (cat === "ACC" || cat === "ACC_B") return false;
-    return false;
-  });
-  const ordenadas = [...etapas].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
-
-  // Recupera jornadas parcialmente criadas se uma tentativa anterior falhou.
-  const progressosExistentes = await base44.entities.ProgressoEtapa.filter({ processo_id: processo.id });
-  const etapasJaCriadas = new Set(progressosExistentes.map((p) => p.etapa_id));
-  const etapasPendentes = ordenadas.filter((etapa) => !etapasJaCriadas.has(etapa.id));
-  const progressoData = etapasPendentes.map((etapa) => ({
-    processo_id: processo.id,
-    etapa_id: etapa.id,
-    etapa_codigo: etapa.codigo,
-    status: ordenadas[0]?.id === etapa.id ? "DISPONIVEL" : "NAO_INICIADA",
-    percentual: 0,
-  }));
-
-  if (progressoData.length > 0) {
-    await base44.entities.ProgressoEtapa.bulkCreate(progressoData);
+  const data = response?.data ?? response;
+  if (!data?.ok || !data?.processo) {
+    throw new Error(data?.error || "Não foi possível criar sua jornada.");
   }
-  return processo;
+  return data.processo;
 }
 
 /**
